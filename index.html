@@ -1,0 +1,2322 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <meta name="apple-mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+    <meta name="theme-color" content="#1E3A8A">
+    <title>Nkap-Send - Envoi d'argent vers l'Afrique</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            -webkit-tap-highlight-color: transparent;
+        }
+
+        :root {
+            --primary-blue: #1E3A8A;
+            --secondary-blue: #2563EB;
+            --accent-orange: #F97316;
+            --light-orange: #FB923C;
+            --success-green: #10B981;
+            --light-green: #34D399;
+            --light-gray: #F3F4F6;
+            --border-gray: #E5E7EB;
+            --text-gray: #6B7280;
+            --dark-gray: #1F2937;
+            --white: #FFFFFF;
+        }
+
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif;
+            background: var(--light-gray);
+            color: var(--dark-gray);
+            line-height: 1.6;
+            -webkit-font-smoothing: antialiased;
+            -moz-osx-font-smoothing: grayscale;
+            overflow-x: hidden;
+        }
+
+        .header {
+            background: linear-gradient(135deg, var(--primary-blue), var(--secondary-blue));
+            color: var(--white);
+            padding: 1rem;
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+        }
+
+        .header-content {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            max-width: 100%;
+        }
+
+        .logo {
+            font-size: 1.3rem;
+            font-weight: 800;
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+
+        .logo i {
+            color: var(--accent-orange);
+            font-size: 1.5rem;
+        }
+
+        .user-avatar {
+            width: 36px;
+            height: 36px;
+            border-radius: 50%;
+            background: linear-gradient(135deg, var(--accent-orange), var(--light-orange));
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: 700;
+            font-size: 1rem;
+            overflow: hidden;
+        }
+
+        .user-avatar img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+
+        .btn {
+            padding: 0.75rem 1.5rem;
+            border: none;
+            border-radius: 12px;
+            font-size: 0.95rem;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            text-decoration: none;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 0.5rem;
+            touch-action: manipulation;
+        }
+
+        .btn-primary {
+            background: linear-gradient(135deg, var(--accent-orange), var(--light-orange));
+            color: var(--white);
+            box-shadow: 0 4px 12px rgba(249, 115, 22, 0.3);
+        }
+
+        .btn-primary:active {
+            transform: scale(0.98);
+        }
+
+        .btn-secondary {
+            background: var(--white);
+            color: var(--primary-blue);
+            border: 2px solid var(--border-gray);
+        }
+
+        .btn-secondary:active {
+            background: var(--light-gray);
+            transform: scale(0.98);
+        }
+
+        .container {
+            padding: 1rem;
+            max-width: 100%;
+        }
+
+        .hero {
+            background: linear-gradient(135deg, var(--primary-blue), var(--secondary-blue));
+            color: var(--white);
+            padding: 2rem 1.5rem;
+            border-radius: 16px;
+            text-align: center;
+            margin-bottom: 1.5rem;
+        }
+
+        .hero h1 {
+            font-size: 1.5rem;
+            margin-bottom: 0.75rem;
+            font-weight: 800;
+        }
+
+        .hero p {
+            font-size: 0.95rem;
+            margin-bottom: 1.5rem;
+            opacity: 0.95;
+        }
+
+        .cta-buttons {
+            display: flex;
+            flex-direction: column;
+            gap: 1rem;
+            margin-top: 1.5rem;
+        }
+
+        .auth-container {
+            background: var(--white);
+            padding: 2rem 1.5rem;
+            border-radius: 16px;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.1);
+            margin: 1rem;
+        }
+
+        .auth-header {
+            text-align: center;
+            margin-bottom: 1.5rem;
+        }
+
+        .auth-header h2 {
+            color: var(--primary-blue);
+            margin-bottom: 0.5rem;
+            font-size: 1.5rem;
+            font-weight: 700;
+        }
+
+        .form-group {
+            margin-bottom: 1.25rem;
+        }
+
+        .form-group label {
+            display: block;
+            margin-bottom: 0.5rem;
+            color: var(--dark-gray);
+            font-weight: 600;
+            font-size: 0.9rem;
+        }
+
+        .form-control {
+            width: 100%;
+            padding: 0.85rem;
+            border: 2px solid var(--border-gray);
+            border-radius: 10px;
+            font-size: 1rem;
+            transition: all 0.3s ease;
+            font-family: inherit;
+        }
+
+        .form-control:focus {
+            outline: none;
+            border-color: var(--accent-orange);
+            box-shadow: 0 0 0 3px rgba(249, 115, 22, 0.1);
+        }
+
+        select.form-control {
+            appearance: none;
+            background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='12' viewBox='0 0 12 12'%3E%3Cpath fill='%23333' d='M6 9L1 4h10z'/%3E%3C/svg%3E");
+            background-repeat: no-repeat;
+            background-position: right 1rem center;
+            padding-right: 2.5rem;
+        }
+
+        .dashboard {
+            display: flex;
+            flex-direction: column;
+            min-height: calc(100vh - 70px);
+        }
+
+        .bottom-nav {
+            position: fixed;
+            bottom: 0;
+            left: 0;
+            right: 0;
+            background: var(--white);
+            display: grid;
+            grid-template-columns: repeat(5, 1fr);
+            padding: 0.5rem 0;
+            box-shadow: 0 -2px 10px rgba(0,0,0,0.1);
+            z-index: 999;
+        }
+
+        .nav-item {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 0.25rem;
+            padding: 0.5rem;
+            color: var(--text-gray);
+            text-decoration: none;
+            font-size: 0.7rem;
+            transition: all 0.3s ease;
+            cursor: pointer;
+        }
+
+        .nav-item i {
+            font-size: 1.3rem;
+        }
+
+        .nav-item.active {
+            color: var(--accent-orange);
+        }
+
+        .main-content {
+            padding: 1rem;
+            padding-bottom: 80px;
+            flex: 1;
+        }
+
+        .main-content h2 {
+            color: var(--primary-blue);
+            margin-bottom: 1rem;
+            font-size: 1.4rem;
+            font-weight: 700;
+        }
+
+        .stats-grid {
+            display: grid;
+            grid-template-columns: 1fr;
+            gap: 1rem;
+            margin: 1rem 0;
+        }
+
+        .stat-card {
+            background: linear-gradient(135deg, var(--primary-blue), var(--secondary-blue));
+            color: var(--white);
+            padding: 1.5rem;
+            border-radius: 12px;
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+        }
+
+        .stat-card.orange {
+            background: linear-gradient(135deg, var(--accent-orange), var(--light-orange));
+        }
+
+        .stat-card.green {
+            background: linear-gradient(135deg, var(--success-green), var(--light-green));
+        }
+
+        .stat-icon {
+            font-size: 2rem;
+            opacity: 0.9;
+        }
+
+        .stat-content {
+            flex: 1;
+        }
+
+        .stat-value {
+            font-size: 1.5rem;
+            font-weight: 800;
+            margin: 0.25rem 0;
+        }
+
+        .stat-label {
+            opacity: 0.9;
+            font-size: 0.85rem;
+            font-weight: 500;
+        }
+
+        .action-buttons {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 1rem;
+            margin: 1.5rem 0;
+        }
+
+        .action-btn {
+            padding: 1.5rem 1rem;
+            border-radius: 12px;
+            text-align: center;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            text-decoration: none;
+            color: white;
+        }
+
+        .action-btn:active {
+            transform: scale(0.98);
+        }
+
+        .action-btn.account {
+            background: linear-gradient(135deg, var(--success-green), var(--light-green));
+        }
+
+        .action-btn.withdraw {
+            background: linear-gradient(135deg, var(--accent-orange), var(--light-orange));
+        }
+
+        .action-btn i {
+            font-size: 2rem;
+            margin-bottom: 0.5rem;
+            display: block;
+        }
+
+        .action-btn h3 {
+            font-size: 1rem;
+            margin-bottom: 0.25rem;
+        }
+
+        .action-btn p {
+            font-size: 0.8rem;
+            opacity: 0.9;
+            margin: 0;
+        }
+
+        .payment-grid {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 1rem;
+            margin: 1rem 0;
+        }
+
+        .payment-card {
+            background: var(--white);
+            padding: 1.25rem 1rem;
+            border-radius: 12px;
+            text-align: center;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.08);
+            transition: all 0.3s ease;
+            cursor: pointer;
+            border: 2px solid transparent;
+        }
+
+        .payment-card:active {
+            transform: scale(0.98);
+            border-color: var(--accent-orange);
+        }
+
+        .payment-logo {
+            width: 50px;
+            height: 50px;
+            margin: 0 auto 0.75rem;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            border-radius: 10px;
+            font-size: 1.5rem;
+            font-weight: 900;
+            color: var(--white);
+        }
+
+        .payment-card h4 {
+            font-size: 0.9rem;
+            margin-bottom: 0.25rem;
+            color: var(--dark-gray);
+        }
+
+        .payment-card p {
+            font-size: 0.75rem;
+            color: var(--text-gray);
+            margin: 0;
+        }
+
+        .section-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin: 1.5rem 0 1rem;
+        }
+
+        .section-header h3 {
+            color: var(--primary-blue);
+            font-weight: 700;
+            font-size: 1.1rem;
+        }
+
+        .toggle-btn {
+            background: var(--accent-orange);
+            color: white;
+            border: none;
+            padding: 0.5rem 1rem;
+            border-radius: 8px;
+            cursor: pointer;
+            font-size: 0.85rem;
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+
+        .transactions-list {
+            background: var(--white);
+            border-radius: 12px;
+            overflow: hidden;
+            margin: 1rem 0;
+        }
+
+        .transaction-item {
+            padding: 1rem;
+            border-bottom: 1px solid var(--border-gray);
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .transaction-item:last-child {
+            border-bottom: none;
+        }
+
+        .transaction-info {
+            flex: 1;
+        }
+
+        .transaction-type {
+            font-weight: 600;
+            color: var(--dark-gray);
+            margin-bottom: 0.25rem;
+        }
+
+        .transaction-details {
+            font-size: 0.85rem;
+            color: var(--text-gray);
+        }
+
+        .transaction-amount {
+            font-weight: 700;
+            color: var(--primary-blue);
+            font-size: 1rem;
+            text-align: right;
+        }
+
+        .transaction-date {
+            font-size: 0.75rem;
+            color: var(--text-gray);
+            margin-top: 0.25rem;
+        }
+
+        .modal {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0,0,0,0.5);
+            z-index: 2000;
+            align-items: flex-end;
+            justify-content: center;
+        }
+
+        .modal.active {
+            display: flex;
+        }
+
+        .modal-content {
+            background: var(--white);
+            padding: 1.5rem;
+            border-radius: 20px 20px 0 0;
+            width: 100%;
+            max-height: 90vh;
+            overflow-y: auto;
+            animation: slideUp 0.3s ease;
+        }
+
+        @keyframes slideUp {
+            from {
+                transform: translateY(100%);
+            }
+            to {
+                transform: translateY(0);
+            }
+        }
+
+        .modal-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 1.5rem;
+            padding-bottom: 1rem;
+            border-bottom: 2px solid var(--border-gray);
+        }
+
+        .modal-header h3 {
+            color: var(--primary-blue);
+            font-size: 1.2rem;
+        }
+
+        .close-modal {
+            background: none;
+            border: none;
+            font-size: 1.5rem;
+            cursor: pointer;
+            color: var(--text-gray);
+            padding: 0.5rem;
+        }
+
+        .toast {
+            position: fixed;
+            top: 70px;
+            left: 1rem;
+            right: 1rem;
+            background: var(--white);
+            padding: 1rem;
+            border-radius: 12px;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.15);
+            z-index: 3000;
+            display: none;
+            animation: slideDown 0.3s ease;
+        }
+
+        .toast.active {
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+        }
+
+        .toast.success {
+            border-left: 4px solid var(--success-green);
+        }
+
+        .toast.error {
+            border-left: 4px solid #EF4444;
+        }
+
+        @keyframes slideDown {
+            from {
+                transform: translateY(-100px);
+                opacity: 0;
+            }
+            to {
+                transform: translateY(0);
+                opacity: 1;
+            }
+        }
+
+        .hidden {
+            display: none !important;
+        }
+
+        .qr-code-container {
+            text-align: center;
+            padding: 1.5rem;
+            background: var(--light-gray);
+            border-radius: 12px;
+            margin: 1rem 0;
+        }
+
+        .qr-code {
+            width: 150px;
+            height: 150px;
+            margin: 1rem auto;
+            background: white;
+            padding: 1rem;
+            border-radius: 8px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 3rem;
+            color: var(--text-gray);
+        }
+
+        .code-display {
+            font-size: 1.2rem;
+            font-weight: 800;
+            color: var(--primary-blue);
+            letter-spacing: 1px;
+            margin: 1rem 0;
+        }
+
+        .camera-preview {
+            width: 100%;
+            margin: 1rem 0;
+            border-radius: 12px;
+            overflow: hidden;
+            border: 2px solid var(--border-gray);
+        }
+
+        video, .captured-image {
+            width: 100%;
+            display: block;
+        }
+
+        .camera-controls {
+            display: flex;
+            gap: 0.75rem;
+            margin-top: 1rem;
+        }
+
+        .camera-controls .btn {
+            flex: 1;
+        }
+
+        .profile-photo-container {
+            text-align: center;
+            margin-bottom: 1.5rem;
+        }
+
+        .profile-photo {
+            width: 100px;
+            height: 100px;
+            border-radius: 50%;
+            margin: 0 auto 1rem;
+            border: 3px solid var(--accent-orange);
+            overflow: hidden;
+            background: linear-gradient(135deg, var(--accent-orange), var(--light-orange));
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 2.5rem;
+            font-weight: 800;
+            color: white;
+        }
+
+        .profile-photo img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+
+        .id-documents {
+            display: grid;
+            grid-template-columns: 1fr;
+            gap: 1rem;
+            margin: 1rem 0;
+        }
+
+        .id-document-card {
+            background: var(--light-gray);
+            padding: 1rem;
+            border-radius: 12px;
+        }
+
+        .id-document-card h4 {
+            margin-bottom: 0.75rem;
+            color: var(--dark-gray);
+            font-size: 1rem;
+        }
+
+        .id-preview {
+            width: 100%;
+            height: 150px;
+            background: white;
+            border: 2px dashed var(--border-gray);
+            border-radius: 8px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin-bottom: 0.75rem;
+            overflow: hidden;
+        }
+
+        .id-preview img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+
+        .agency-card {
+            background: var(--white);
+            padding: 1.25rem;
+            border-radius: 12px;
+            margin-bottom: 1rem;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.08);
+        }
+
+        .agency-card h4 {
+            color: var(--primary-blue);
+            margin-bottom: 0.75rem;
+            font-size: 1rem;
+        }
+
+        .agency-card p {
+            margin: 0.4rem 0;
+            font-size: 0.9rem;
+            color: var(--dark-gray);
+        }
+
+        .contact-grid {
+            display: grid;
+            grid-template-columns: 1fr;
+            gap: 1rem;
+            margin: 1rem 0 1.5rem;
+        }
+
+        .contact-card {
+            background: var(--light-gray);
+            padding: 1.25rem;
+            border-radius: 12px;
+            text-align: center;
+        }
+
+        .contact-card i {
+            font-size: 2rem;
+            color: var(--accent-orange);
+            margin-bottom: 0.75rem;
+        }
+
+        .contact-card h3 {
+            color: var(--primary-blue);
+            margin-bottom: 0.5rem;
+            font-size: 1rem;
+        }
+
+        .contact-card p {
+            color: var(--dark-gray);
+            font-weight: 600;
+            font-size: 0.95rem;
+        }
+
+        .demo-badge {
+            background: linear-gradient(135deg, var(--success-green), var(--light-green));
+            color: white;
+            padding: 1rem;
+            border-radius: 12px;
+            margin-bottom: 1.5rem;
+            text-align: center;
+        }
+
+        .demo-badge h4 {
+            margin-bottom: 0.5rem;
+            font-size: 1rem;
+        }
+
+        .demo-badge p {
+            margin: 0.4rem 0;
+            font-size: 0.9rem;
+        }
+
+        .empty-state {
+            text-align: center;
+            padding: 3rem 1rem;
+            color: var(--text-gray);
+        }
+
+        .empty-state i {
+            font-size: 3rem;
+            margin-bottom: 1rem;
+            display: block;
+            opacity: 0.5;
+        }
+
+        @media (min-width: 768px) {
+            .container {
+                max-width: 600px;
+                margin: 0 auto;
+            }
+
+            .payment-grid {
+                grid-template-columns: repeat(3, 1fr);
+            }
+
+            .stats-grid {
+                grid-template-columns: repeat(3, 1fr);
+            }
+
+            .id-documents {
+                grid-template-columns: repeat(2, 1fr);
+            }
+
+            .contact-grid {
+                grid-template-columns: repeat(3, 1fr);
+            }
+        }
+    </style>
+</head>
+<body>
+    <header class="header">
+        <div class="header-content">
+            <div class="logo">
+                <i class="fas fa-money-bill-wave"></i>
+                <span>Nkap-Send</span>
+            </div>
+            <div id="userSection">
+                <button class="btn btn-primary" onclick="showPage('login')" style="padding: 0.6rem 1rem; font-size: 0.85rem;">
+                    <i class="fas fa-sign-in-alt"></i> Connexion
+                </button>
+            </div>
+        </div>
+    </header>
+
+    <div class="toast" id="toast">
+        <i class="fas fa-check-circle"></i>
+        <div id="toastMessage"></div>
+    </div>
+
+    <div class="container">
+        <!-- HOME PAGE -->
+        <div id="homePage">
+            <div class="hero">
+                <h1><i class="fas fa-paper-plane"></i> Envoyez de l'argent en Afrique</h1>
+                <p>Transferts rapides, sécurisés et à moindre coût vers tous les pays d'Afrique.</p>
+                <div class="cta-buttons">
+                    <button class="btn btn-primary" onclick="showPage('register')">
+                        <i class="fas fa-user-plus"></i> Créer un compte
+                    </button>
+                    <button class="btn btn-secondary" onclick="showPage('login')">
+                        <i class="fas fa-sign-in-alt"></i> Se connecter
+                    </button>
+                </div>
+            </div>
+        </div>
+
+        <!-- LOGIN PAGE -->
+        <div id="loginPage" class="hidden">
+            <div class="auth-container">
+                <div class="auth-header">
+                    <h2><i class="fas fa-sign-in-alt"></i> Connexion</h2>
+                    <p>Accédez à votre compte Nkap-Send</p>
+                </div>
+                <div class="demo-badge">
+                    <h4><i class="fas fa-info-circle"></i> Compte de démonstration</h4>
+                    <p><strong>Email:</strong> demo@nkapsend.com</p>
+                    <p><strong>Mot de passe:</strong> demo123</p>
+                    <p style="font-size: 0.85rem; opacity: 0.9; margin-top: 0.5rem;">Solde initial: 50 000 FCFA</p>
+                </div>
+                <form onsubmit="login(event)">
+                    <div class="form-group">
+                        <label for="loginEmail">Email ou identifiant</label>
+                        <input type="text" id="loginEmail" class="form-control" required placeholder="votre@email.com" value="demo@nkapsend.com">
+                    </div>
+                    <div class="form-group">
+                        <label for="loginPassword">Mot de passe</label>
+                        <input type="password" id="loginPassword" class="form-control" required placeholder="Votre mot de passe" value="demo123">
+                    </div>
+                    <button type="submit" class="btn btn-primary" style="width: 100%;">
+                        <i class="fas fa-sign-in-alt"></i> Se connecter
+                    </button>
+                </form>
+                <p style="text-align: center; margin-top: 1.5rem; color: var(--text-gray); font-size: 0.9rem;">
+                    Première visite ? 
+                    <a href="#" onclick="showPage('register')" style="color: var(--accent-orange); font-weight: 700; text-decoration: none;">Créer un compte</a>
+                </p>
+            </div>
+        </div>
+
+        <!-- REGISTER PAGE -->
+        <div id="registerPage" class="hidden">
+            <div class="auth-container">
+                <div class="auth-header">
+                    <h2><i class="fas fa-user-plus"></i> Inscription</h2>
+                    <p>Créez votre compte Nkap-Send</p>
+                </div>
+                <form onsubmit="register(event)">
+                    <div class="form-group">
+                        <label for="registerName">Nom complet</label>
+                        <input type="text" id="registerName" class="form-control" required placeholder="Jean Dupont">
+                    </div>
+                    <div class="form-group">
+                        <label for="registerEmail">Email</label>
+                        <input type="email" id="registerEmail" class="form-control" required placeholder="votre@email.com">
+                    </div>
+                    <div class="form-group">
+                        <label for="registerPhone">Numéro de téléphone</label>
+                        <input type="tel" id="registerPhone" class="form-control" required placeholder="+237 6XX XXX XXX">
+                    </div>
+                    <div class="form-group">
+                        <label for="registerCountry">Pays</label>
+                        <select id="registerCountry" class="form-control" required>
+                            <option value="">Sélectionnez votre pays</option>
+                            <option value="CM">Cameroun</option>
+                            <option value="SN">Sénégal</option>
+                            <option value="CI">Côte d'Ivoire</option>
+                            <option value="BF">Burkina Faso</option>
+                            <option value="ML">Mali</option>
+                            <option value="BJ">Bénin</option>
+                            <option value="TG">Togo</option>
+                            <option value="NE">Niger</option>
+                            <option value="CD">RD Congo</option>
+                            <option value="GA">Gabon</option>
+                            <option value="GB">Angleterre</option>
+                            <option value="FR">France</option>
+                            <option value="BE">Belgique</option>
+                            <option value="IT">Italie</option>
+                        </select>
+                    </div>
+                    <div class="form-group">
+                        <label for="registerPassword">Mot de passe</label>
+                        <input type="password" id="registerPassword" class="form-control" required placeholder="Minimum 6 caractères">
+                    </div>
+                    <button type="submit" class="btn btn-primary" style="width: 100%;">
+                        <i class="fas fa-user-plus"></i> Créer mon compte
+                    </button>
+                </form>
+                <p style="text-align: center; margin-top: 1.5rem; color: var(--text-gray); font-size: 0.9rem;">
+                    Déjà inscrit ? 
+                    <a href="#" onclick="showPage('login')" style="color: var(--accent-orange); font-weight: 700; text-decoration: none;">Se connecter</a>
+                </p>
+            </div>
+        </div>
+
+        <!-- DASHBOARD PAGE -->
+        <div id="dashboardPage" class="hidden">
+            <div class="dashboard">
+                <main class="main-content">
+                    <!-- OVERVIEW SECTION -->
+                    <div id="overviewSection">
+                        <h2><i class="fas fa-tachometer-alt"></i> Tableau de bord</h2>
+                        
+                        <div class="stats-grid">
+                            <div class="stat-card">
+                                <div class="stat-icon"><i class="fas fa-wallet"></i></div>
+                                <div class="stat-content">
+                                    <div class="stat-value" id="userBalance">0 FCFA</div>
+                                    <div class="stat-label">Solde disponible</div>
+                                </div>
+                            </div>
+                            <div class="stat-card orange">
+                                <div class="stat-icon"><i class="fas fa-paper-plane"></i></div>
+                                <div class="stat-content">
+                                    <div class="stat-value" id="totalTransfers">0</div>
+                                    <div class="stat-label">Transactions</div>
+                                </div>
+                            </div>
+                            <div class="stat-card green">
+                                <div class="stat-icon"><i class="fas fa-check-circle"></i></div>
+                                <div class="stat-content">
+                                    <div class="stat-value" id="totalPaid">0 FCFA</div>
+                                    <div class="stat-label">Total transféré</div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <h3 style="margin: 1.5rem 0 1rem; color: var(--primary-blue); font-weight: 700;">Actions rapides</h3>
+                        <div class="action-buttons">
+                            <div class="action-btn account" onclick="showDashboardSection('account')">
+                                <i class="fas fa-wallet"></i>
+                                <h3>Mon Compte</h3>
+                                <p>Recharger / Retirer</p>
+                            </div>
+                            <div class="action-btn withdraw" onclick="showDashboardSection('partners')">
+                                <i class="fas fa-handshake"></i>
+                                <h3>Partenaires</h3>
+                                <p>Effectuer des transactions</p>
+                            </div>
+                        </div>
+
+                        <h3 style="margin: 1.5rem 0 1rem; color: var(--primary-blue); font-weight: 700;">Dernières transactions</h3>
+                        <div class="transactions-list" id="recentTransactionsList">
+                            <div class="empty-state">
+                                <i class="fas fa-inbox"></i>
+                                <p>Aucune transaction pour le moment</p>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- ACCOUNT SECTION -->
+                    <div id="accountSection" class="hidden">
+                        <h2><i class="fas fa-wallet"></i> Mon Compte</h2>
+                        
+                        <div style="background: linear-gradient(135deg, var(--success-green), var(--light-green)); color: white; padding: 1.5rem; border-radius: 12px; margin-bottom: 1.5rem;">
+                            <h3 style="margin-bottom: 0.75rem; font-size: 1.1rem;"><i class="fas fa-qrcode"></i> Recharger par QR Code</h3>
+                            <p style="opacity: 0.9; font-size: 0.9rem;">Scannez ce code dans nos agences</p>
+                            <div class="qr-code-container" style="background: white; margin-top: 1rem;">
+                                <div class="qr-code">
+                                    <i class="fas fa-qrcode"></i>
+                                </div>
+                                <div class="code-display" id="userCodeDisplay">NK-XXXX-XXXX</div>
+                                <p style="color: var(--text-gray); margin: 0; font-size: 0.85rem;">Présentez ce code en agence</p>
+                            </div>
+                        </div>
+
+                        <div style="background: linear-gradient(135deg, var(--accent-orange), var(--light-orange)); color: white; padding: 1.5rem; border-radius: 12px; margin-bottom: 1.5rem;">
+                            <h3 style="margin-bottom: 0.75rem; font-size: 1.1rem;"><i class="fas fa-qrcode"></i> Retirer par QR Code</h3>
+                            <p style="opacity: 0.9; font-size: 0.9rem;">Générez un QR code de retrait</p>
+                            <button class="btn btn-secondary" onclick="generateWithdrawalCode()" style="margin-top: 1rem; width: 100%;">
+                                <i class="fas fa-plus-circle"></i> Générer un QR code
+                            </button>
+                        </div>
+
+                        <h3 style="margin: 1.5rem 0 1rem; color: var(--primary-blue); font-weight: 700;">
+                            <i class="fas fa-credit-card"></i> Recharger en ligne
+                        </h3>
+                        <div class="payment-grid">
+                            <div class="payment-card" onclick="openRechargeModal('visa')">
+                                <div class="payment-logo" style="background: linear-gradient(135deg, #1A1F71, #2E3A8C);">
+                                    <i class="fab fa-cc-visa"></i>
+                                </div>
+                                <h4>Visa</h4>
+                                <p>Carte bancaire</p>
+                            </div>
+                            
+                            <div class="payment-card" onclick="openRechargeModal('mastercard')">
+                                <div class="payment-logo" style="background: linear-gradient(135deg, #EB001B, #FF5F00);">
+                                    <i class="fab fa-cc-mastercard"></i>
+                                </div>
+                                <h4>Mastercard</h4>
+                                <p>Carte bancaire</p>
+                            </div>
+                            
+                            <div class="payment-card" onclick="openRechargeModal('paypal')">
+                                <div class="payment-logo" style="background: linear-gradient(135deg, #003087, #0070BA);">
+                                    <i class="fab fa-paypal"></i>
+                                </div>
+                                <h4>PayPal</h4>
+                                <p>Compte PayPal</p>
+                            </div>
+                            
+                            <div class="payment-card" onclick="openRechargeModal('nkapsend')">
+                                <div class="payment-logo" style="background: linear-gradient(135deg, var(--accent-orange), var(--light-orange));">
+                                    <i class="fas fa-money-bill-wave"></i>
+                                </div>
+                                <h4>Nkap-Send</h4>
+                                <p>Transfert direct</p>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- PARTNERS SECTION -->
+                    <div id="partnersSection" class="hidden">
+                        <h2><i class="fas fa-handshake"></i> Nos partenaires</h2>
+                        
+                        <h3 style="margin: 1.5rem 0 1rem; color: var(--primary-blue); font-weight: 700;"><i class="fas fa-mobile-alt"></i> Mobile Money</h3>
+                        <div class="payment-grid">
+                            <div class="payment-card" onclick="openOperatorModal('orange', 'Orange Money')">
+                                <div class="payment-logo" style="background: linear-gradient(135deg, #FF6600, #FF8533); color: white; font-weight: 900;">OM</div>
+                                <h4>Orange Money</h4>
+                                <p>Transfert mobile</p>
+                            </div>
+                            
+                            <div class="payment-card" onclick="openOperatorModal('mtn', 'MTN Mobile Money')">
+                                <div class="payment-logo" style="background: linear-gradient(135deg, #FFCC00, #FFD633); color: #000; font-weight: 900;">MTN</div>
+                                <h4>MTN MoMo</h4>
+                                <p>Paiement mobile</p>
+                            </div>
+                        </div>
+
+                        <h3 style="margin: 1.5rem 0 1rem; color: var(--primary-blue); font-weight: 700;"><i class="fas fa-globe"></i> Transfert International</h3>
+                        <div class="payment-grid">
+                            <div class="payment-card" onclick="openOperatorModal('paypal', 'PayPal')">
+                                <div class="payment-logo" style="background: linear-gradient(135deg, #003087, #0070BA);">
+                                    <i class="fab fa-paypal"></i>
+                                </div>
+                                <h4>PayPal</h4>
+                                <p>Paiement en ligne</p>
+                            </div>
+
+                            <div class="payment-card" onclick="openOperatorModal('ria', 'Ria Money Transfer')">
+                                <div class="payment-logo" style="background: linear-gradient(135deg, #E31837, #FF4560); color: white; font-weight: 900;">RIA</div>
+                                <h4>Ria</h4>
+                                <p>Transfert mondial</p>
+                            </div>
+
+                            <div class="payment-card" onclick="openOperatorModal('western', 'Western Union')">
+                                <div class="payment-logo" style="background: linear-gradient(135deg, #FFD200, #FFED00); color: #000; font-weight: 900;">WU</div>
+                                <h4>Western Union</h4>
+                                <p>Transfert rapide</p>
+                            </div>
+
+                            <div class="payment-card" onclick="openOperatorModal('wave', 'Wave')">
+                                <div class="payment-logo" style="background: linear-gradient(135deg, #00D9FF, #33E0FF); color: white; font-weight: 900;">W</div>
+                                <h4>Wave</h4>
+                                <p>Paiement mobile</p>
+                            </div>
+                        </div>
+
+                        <h3 style="margin: 1.5rem 0 1rem; color: var(--primary-blue); font-weight: 700;"><i class="fas fa-credit-card"></i> Cartes Bancaires</h3>
+                        <div class="payment-grid">
+                            <div class="payment-card" onclick="openOperatorModal('visa', 'Visa')">
+                                <div class="payment-logo" style="background: linear-gradient(135deg, #1A1F71, #2E3A8C);">
+                                    <i class="fab fa-cc-visa"></i>
+                                </div>
+                                <h4>Visa</h4>
+                                <p>Carte bancaire</p>
+                            </div>
+
+                            <div class="payment-card" onclick="openOperatorModal('mastercard', 'Mastercard')">
+                                <div class="payment-logo" style="background: linear-gradient(135deg, #EB001B, #FF5F00);">
+                                    <i class="fab fa-cc-mastercard"></i>
+                                </div>
+                                <h4>Mastercard</h4>
+                                <p>Carte bancaire</p>
+                            </div>
+                        </div>
+
+                        <div class="section-header">
+                            <h3><i class="fas fa-university"></i> Banques</h3>
+                            <button class="toggle-btn" onclick="toggleBanksList()">
+                                <i class="fas fa-chevron-down" id="banksChevron"></i>
+                                <span id="banksToggleText">Afficher</span>
+                            </button>
+                        </div>
+                        <div id="banksList" style="display: none;">
+                            <div class="payment-grid">
+                                <div class="payment-card" onclick="openOperatorModal('cca', 'CCA BANK')">
+                                    <div class="payment-logo" style="background: linear-gradient(135deg, #003366, #0055AA); color: white; font-size: 1.2rem; font-weight: 900;">CCA</div>
+                                    <h4>CCA BANK</h4>
+                                    <p>Virement</p>
+                                </div>
+
+                                <div class="payment-card" onclick="openOperatorModal('uba', 'UBA')">
+                                    <div class="payment-logo" style="background: linear-gradient(135deg, #C8102E, #E31837); color: white; font-size: 1.2rem; font-weight: 900;">UBA</div>
+                                    <h4>UBA</h4>
+                                    <p>United Bank</p>
+                                </div>
+
+                                <div class="payment-card" onclick="openOperatorModal('ecobank', 'ECOBANK')">
+                                    <div class="payment-logo" style="background: linear-gradient(135deg, #003D7A, #0055AA); color: white; font-size: 1.1rem; font-weight: 900;">ECO</div>
+                                    <h4>ECOBANK</h4>
+                                    <p>Virement</p>
+                                </div>
+
+                                <div class="payment-card" onclick="openOperatorModal('bgfi', 'BGFI BANK')">
+                                    <div class="payment-logo" style="background: linear-gradient(135deg, #00A651, #33BF7A); color: white; font-size: 1rem; font-weight: 900;">BGFI</div>
+                                    <h4>BGFI</h4>
+                                    <p>Banque</p>
+                                </div>
+
+                                <div class="payment-card" onclick="openOperatorModal('afriland', 'AFRILAND')">
+                                    <div class="payment-logo" style="background: linear-gradient(135deg, #E31837, #FF4560); color: white; font-size: 1.1rem; font-weight: 900;">AFL</div>
+                                    <h4>AFRILAND</h4>
+                                    <p>First Bank</p>
+                                </div>
+
+                                <div class="payment-card" onclick="openOperatorModal('bicec', 'BICEC')">
+                                    <div class="payment-logo" style="background: linear-gradient(135deg, #FF6600, #FF8533); color: white; font-size: 1rem; font-weight: 900;">BIC</div>
+                                    <h4>BICEC</h4>
+                                    <p>Banque</p>
+                                </div>
+                            </div>
+                        </div>
+
+                        <h3 style="margin: 1.5rem 0 1rem; color: var(--primary-blue); font-weight: 700;"><i class="fas fa-bolt"></i> Services & Factures</h3>
+                        <div class="payment-grid">
+                            <div class="payment-card" onclick="openOperatorModal('eneo', 'Eneo')">
+                                <div class="payment-logo" style="background: linear-gradient(135deg, #00A651, #33BF7A); color: white; font-weight: 900;">EN</div>
+                                <h4>Eneo</h4>
+                                <p>Électricité</p>
+                            </div>
+                            
+                            <div class="payment-card" onclick="openOperatorModal('canal', 'Canal+')">
+                                <div class="payment-logo" style="background: linear-gradient(135deg, #000000, #333333); color: white; font-weight: 900;">C+</div>
+                                <h4>Canal+</h4>
+                                <p>Abonnement TV</p>
+                            </div>
+
+                            <div class="payment-card" onclick="openOperatorModal('cnps', 'CNPS')">
+                                <div class="payment-logo" style="background: linear-gradient(135deg, #003D7A, #0055AA); color: white; font-size: 1rem; font-weight: 900;">CNPS</div>
+                                <h4>CNPS</h4>
+                                <p>Cotisations</p>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- HISTORY SECTION -->
+                    <div id="historySection" class="hidden">
+                        <h2><i class="fas fa-history"></i> Historique</h2>
+                        <div class="transactions-list" id="transactionsHistoryList">
+                            <div class="empty-state">
+                                <i class="fas fa-inbox"></i>
+                                <p>Aucune transaction dans l'historique</p>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- PROFILE SECTION -->
+                    <div id="profileSection" class="hidden">
+                        <h2><i class="fas fa-user"></i> Mon Profil</h2>
+                        
+                        <div style="background: var(--white); padding: 1.5rem; border-radius: 12px; box-shadow: 0 2px 8px rgba(0,0,0,0.08);">
+                            <div class="profile-photo-container">
+                                <div class="profile-photo" id="profilePhotoDisplay">
+                                    <span id="profileInitials">U</span>
+                                </div>
+                                <button class="btn btn-secondary" onclick="openCameraModal('profile')" style="width: 100%;">
+                                    <i class="fas fa-camera"></i> Prendre une photo
+                                </button>
+                            </div>
+
+                            <form onsubmit="updateProfile(event)">
+                                <div class="form-group">
+                                    <label for="profileName">Nom complet</label>
+                                    <input type="text" id="profileName" class="form-control" required>
+                                </div>
+                                <div class="form-group">
+                                    <label for="profileEmail">Email</label>
+                                    <input type="email" id="profileEmail" class="form-control" required>
+                                </div>
+                                <div class="form-group">
+                                    <label for="profilePhone">Numéro de téléphone</label>
+                                    <input type="tel" id="profilePhone" class="form-control" required>
+                                </div>
+                                <div class="form-group">
+                                    <label for="profileCountry">Pays</label>
+                                    <select id="profileCountry" class="form-control" required>
+                                        <option value="CM">Cameroun</option>
+                                        <option value="SN">Sénégal</option>
+                                        <option value="CI">Côte d'Ivoire</option>
+                                        <option value="BF">Burkina Faso</option>
+                                        <option value="ML">Mali</option>
+                                        <option value="BJ">Bénin</option>
+                                        <option value="TG">Togo</option>
+                                        <option value="NE">Niger</option>
+                                        <option value="CD">RD Congo</option>
+                                        <option value="GA">Gabon</option>
+                                        <option value="GB">Angleterre</option>
+                                        <option value="FR">France</option>
+                                        <option value="BE">Belgique</option>
+                                        <option value="IT">Italie</option>
+                                    </select>
+                                </div>
+
+                                <h3 style="margin: 1.5rem 0 1rem; color: var(--primary-blue); font-weight: 700; font-size: 1.1rem;">
+                                    <i class="fas fa-id-card"></i> Pièces d'identité
+                                </h3>
+                                <div class="id-documents">
+                                    <div class="id-document-card">
+                                        <h4>Recto</h4>
+                                        <div class="id-preview" id="idRectoPreview">
+                                            <i class="fas fa-id-card" style="font-size: 2.5rem; color: var(--text-gray);"></i>
+                                        </div>
+                                        <button type="button" class="btn btn-secondary" style="width: 100%;" onclick="openCameraModal('id-recto')">
+                                            <i class="fas fa-camera"></i> Capturer
+                                        </button>
+                                    </div>
+                                    
+                                    <div class="id-document-card">
+                                        <h4>Verso</h4>
+                                        <div class="id-preview" id="idVersoPreview">
+                                            <i class="fas fa-id-card" style="font-size: 2.5rem; color: var(--text-gray);"></i>
+                                        </div>
+                                        <button type="button" class="btn btn-secondary" style="width: 100%;" onclick="openCameraModal('id-verso')">
+                                            <i class="fas fa-camera"></i> Capturer
+                                        </button>
+                                    </div>
+                                </div>
+
+                                <button type="submit" class="btn btn-primary" style="width: 100%; margin-top: 1.5rem;">
+                                    <i class="fas fa-save"></i> Enregistrer
+                                </button>
+                            </form>
+                        </div>
+                    </div>
+
+                    <!-- AGENCIES SECTION -->
+                    <div id="agenciesSection" class="hidden">
+                        <h2><i class="fas fa-map-marker-alt"></i> Nos agences</h2>
+                        
+                        <div class="agency-card">
+                            <h4><i class="fas fa-map-marker-alt"></i> Douala - Akwa (Cameroun)</h4>
+                            <p><strong>Adresse:</strong> Boulevard de la Liberté, Akwa</p>
+                            <p><strong>Horaires:</strong> Lun-Sam 8h-18h</p>
+                            <p><strong>Tél:</strong> +237 670 701 070</p>
+                        </div>
+
+                        <div class="agency-card">
+                            <h4><i class="fas fa-map-marker-alt"></i> Yaoundé - Centre (Cameroun)</h4>
+                            <p><strong>Adresse:</strong> Avenue Kennedy</p>
+                            <p><strong>Horaires:</strong> Lun-Sam 8h-18h</p>
+                            <p><strong>Tél:</strong> +237 690 492 112</p>
+                        </div>
+
+                        <div class="agency-card">
+                            <h4><i class="fas fa-map-marker-alt"></i> Londres - City (Angleterre)</h4>
+                            <p><strong>Adresse:</strong> 123 Oxford Street</p>
+                            <p><strong>Horaires:</strong> Lun-Dim 10h-20h</p>
+                            <p><strong>Tél:</strong> +44 7956 455 167</p>
+                        </div>
+
+                        <div class="agency-card">
+                            <h4><i class="fas fa-map-marker-alt"></i> Paris - République (France)</h4>
+                            <p><strong>Adresse:</strong> 45 Ave de la République</p>
+                            <p><strong>Horaires:</strong> Lun-Sam 9h-19h</p>
+                            <p><strong>Tél:</strong> +33 1 42 86 82 00</p>
+                        </div>
+
+                        <div class="agency-card">
+                            <h4><i class="fas fa-map-marker-alt"></i> Bruxelles - Centre (Belgique)</h4>
+                            <p><strong>Adresse:</strong> 78 Rue du Midi</p>
+                            <p><strong>Horaires:</strong> Lun-Sam 9h-18h</p>
+                            <p><strong>Tél:</strong> +32 2 513 89 40</p>
+                        </div>
+
+                        <div class="agency-card">
+                            <h4><i class="fas fa-map-marker-alt"></i> Rome - Centro (Italie)</h4>
+                            <p><strong>Adresse:</strong> Via del Corso 120</p>
+                            <p><strong>Horaires:</strong> Lun-Sam 9h-18h</p>
+                            <p><strong>Tél:</strong> +39 06 6789 0123</p>
+                        </div>
+                    </div>
+
+                    <!-- CONTACT SECTION -->
+                    <div id="contactSection" class="hidden">
+                        <h2><i class="fas fa-envelope"></i> Contact</h2>
+                        
+                        <div class="contact-grid">
+                            <div class="contact-card">
+                                <i class="fas fa-phone"></i>
+                                <h3>Téléphone</h3>
+                                <p>+237 699 031 488</p>
+                            </div>
+                            
+                            <div class="contact-card">
+                                <i class="fas fa-envelope"></i>
+                                <h3>Email</h3>
+                                <p>contact@nkapsend.com</p>
+                            </div>
+                            
+                            <div class="contact-card">
+                                <i class="fas fa-map-marker-alt"></i>
+                                <h3>Adresse</h3>
+                                <p>Douala, Cameroun</p>
+                            </div>
+                        </div>
+
+                        <div style="background: var(--white); padding: 1.5rem; border-radius: 12px; box-shadow: 0 2px 8px rgba(0,0,0,0.08); margin-top: 1.5rem;">
+                            <h3 style="color: var(--primary-blue); margin-bottom: 1rem; font-size: 1.1rem;">Envoyez-nous un message</h3>
+                            <form onsubmit="sendContactMessage(event)">
+                                <div class="form-group">
+                                    <label for="contactSubject">Sujet</label>
+                                    <input type="text" id="contactSubject" class="form-control" required placeholder="Objet de votre message">
+                                </div>
+                                <div class="form-group">
+                                    <label for="contactMessage">Message</label>
+                                    <textarea id="contactMessage" class="form-control" rows="4" required placeholder="Votre message..."></textarea>
+                                </div>
+                                <button type="submit" class="btn btn-primary" style="width: 100%;">
+                                    <i class="fas fa-paper-plane"></i> Envoyer
+                                </button>
+                            </form>
+                        </div>
+                    </div>
+                </main>
+
+                <!-- BOTTOM NAVIGATION -->
+                <nav class="bottom-nav">
+                    <a class="nav-item active" onclick="showDashboardSection('overview')">
+                        <i class="fas fa-home"></i>
+                        <span>Accueil</span>
+                    </a>
+                    <a class="nav-item" onclick="showDashboardSection('account')">
+                        <i class="fas fa-wallet"></i>
+                        <span>Compte</span>
+                    </a>
+                    <a class="nav-item" onclick="showDashboardSection('partners')">
+                        <i class="fas fa-handshake"></i>
+                        <span>Partenaires</span>
+                    </a>
+                    <a class="nav-item" onclick="showDashboardSection('history')">
+                        <i class="fas fa-history"></i>
+                        <span>Historique</span>
+                    </a>
+                    <a class="nav-item" onclick="showDashboardSection('profile')">
+                        <i class="fas fa-user"></i>
+                        <span>Profil</span>
+                    </a>
+                </nav>
+            </div>
+        </div>
+    </div>
+
+    <!-- MODALS -->
+    <div class="modal" id="cameraModal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h3><i class="fas fa-camera"></i> Capture photo</h3>
+                <button class="close-modal" onclick="closeCameraModal()">
+                    <i class="fas fa-times"></i>
+                </button>
+            </div>
+            <div class="camera-preview">
+                <video id="cameraVideo" autoplay playsinline></video>
+                <canvas id="cameraCanvas" style="display: none;"></canvas>
+                <img id="capturedImage" class="captured-image" style="display: none;">
+            </div>
+            <div class="camera-controls">
+                <button type="button" class="btn btn-primary" id="captureBtn" onclick="capturePhoto()">
+                    <i class="fas fa-camera"></i> Capturer
+                </button>
+                <button type="button" class="btn btn-secondary" id="retakeBtn" style="display: none;" onclick="retakePhoto()">
+                    <i class="fas fa-redo"></i> Reprendre
+                </button>
+                <button type="button" class="btn btn-primary" id="savePhotoBtn" style="display: none;" onclick="savePhoto()">
+                    <i class="fas fa-check"></i> Valider
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <div class="modal" id="rechargeModal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h3 id="rechargeModalTitle"><i class="fas fa-credit-card"></i> Recharger</h3>
+                <button class="close-modal" onclick="closeRechargeModal()">
+                    <i class="fas fa-times"></i>
+                </button>
+            </div>
+            <form onsubmit="processRecharge(event)">
+                <div id="rechargeFormContent"></div>
+                <button type="submit" class="btn btn-primary" style="width: 100%; margin-top: 1rem;">
+                    <i class="fas fa-check"></i> Confirmer
+                </button>
+            </form>
+        </div>
+    </div>
+
+    <div class="modal" id="operatorModal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h3 id="operatorModalTitle"><i class="fas fa-handshake"></i> Transaction</h3>
+                <button class="close-modal" onclick="closeOperatorModal()">
+                    <i class="fas fa-times"></i>
+                </button>
+            </div>
+            <form onsubmit="processTransaction(event)">
+                <div id="operatorFormContent"></div>
+                <button type="submit" class="btn btn-primary" style="width: 100%; margin-top: 1rem;">
+                    <i class="fas fa-check"></i> Confirmer
+                </button>
+            </form>
+        </div>
+    </div>
+
+    <div class="modal" id="withdrawalCodeModal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h3><i class="fas fa-qrcode"></i> QR Code de retrait</h3>
+                <button class="close-modal" onclick="closeWithdrawalCodeModal()">
+                    <i class="fas fa-times"></i>
+                </button>
+            </div>
+            <div style="padding: 1rem;">
+                <div class="qr-code-container">
+                    <div class="qr-code">
+                        <i class="fas fa-qrcode" style="font-size: 3.5rem;"></i>
+                    </div>
+                    <div class="code-display" id="withdrawalCodeDisplay">WD-XXXX-XXXX</div>
+                    <p style="color: var(--text-gray); margin: 0.75rem 0; font-size: 0.9rem;">Présentez ce QR code en agence</p>
+                </div>
+                <div class="form-group">
+                    <label for="withdrawalAmount">Montant à retirer (FCFA)</label>
+                    <input type="number" id="withdrawalAmount" class="form-control" min="1000" step="100" placeholder="10000">
+                </div>
+                <button class="btn btn-primary" onclick="confirmWithdrawalCode()" style="width: 100%;">
+                    <i class="fas fa-check"></i> Générer le QR code
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <div class="modal" id="confirmModal">
+        <div class="modal-content">
+            <div style="text-align: center; padding: 2rem 1rem;">
+                <i class="fas fa-check-circle" style="font-size: 4rem; color: var(--success-green);"></i>
+                <h3 style="color: var(--primary-blue); margin: 1rem 0 0.75rem; font-size: 1.3rem; font-weight: 700;">Transaction réussie !</h3>
+                <p id="confirmMessage" style="margin-bottom: 1.5rem; color: var(--text-gray); font-size: 0.95rem;">Votre transaction a été effectuée avec succès.</p>
+                <button class="btn btn-primary" onclick="closeConfirmModal()" style="width: 100%;">
+                    <i class="fas fa-check"></i> Parfait !
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        let currentUser = null;
+        let currentCameraTarget = null;
+        let cameraStream = null;
+        let currentOperator = null;
+        let currentRechargeMethod = null;
+
+        document.addEventListener('DOMContentLoaded', function() {
+            initializeDefaultAccount();
+            checkAuth();
+        });
+
+        function initializeDefaultAccount() {
+            const users = JSON.parse(localStorage.getItem('users') || '[]');
+            
+            if (users.length === 0) {
+                const defaultUser = {
+                    id: 1,
+                    name: 'Utilisateur Demo',
+                    email: 'demo@nkapsend.com',
+                    phone: '+237 600 000 000',
+                    country: 'CM',
+                    password: 'demo123',
+                    balance: 50000,
+                    transactions: [],
+                    profilePhoto: null,
+                    idRecto: null,
+                    idVerso: null,
+                    userCode: 'NK-' + Math.random().toString(36).substr(2, 4).toUpperCase() + '-' + Math.random().toString(36).substr(2, 4).toUpperCase(),
+                    createdAt: new Date().toISOString()
+                };
+                users.push(defaultUser);
+                localStorage.setItem('users', JSON.stringify(users));
+            }
+        }
+
+        function checkAuth() {
+            const user = JSON.parse(localStorage.getItem('currentUser') || 'null');
+            if (user) {
+                currentUser = user;
+                updateUserInterface();
+            }
+        }
+
+        function login(event) {
+            event.preventDefault();
+            const email = document.getElementById('loginEmail').value;
+            const password = document.getElementById('loginPassword').value;
+
+            const users = JSON.parse(localStorage.getItem('users') || '[]');
+            const existingUser = users.find(u => u.email === email && u.password === password);
+
+            if (existingUser) {
+                currentUser = existingUser;
+                localStorage.setItem('currentUser', JSON.stringify(existingUser));
+                showToast('Connexion réussie !', 'success');
+                updateUserInterface();
+                showPage('dashboard');
+            } else {
+                showToast('Email ou mot de passe incorrect', 'error');
+            }
+        }
+
+        function register(event) {
+            event.preventDefault();
+            const name = document.getElementById('registerName').value;
+            const email = document.getElementById('registerEmail').value;
+            const phone = document.getElementById('registerPhone').value;
+            const country = document.getElementById('registerCountry').value;
+            const password = document.getElementById('registerPassword').value;
+
+            const users = JSON.parse(localStorage.getItem('users') || '[]');
+            
+            if (users.find(u => u.email === email)) {
+                showToast('Cet email est déjà utilisé', 'error');
+                return;
+            }
+
+            const newUser = {
+                id: Date.now(),
+                name, email, phone, country, password,
+                balance: 0,
+                transactions: [],
+                profilePhoto: null,
+                idRecto: null,
+                idVerso: null,
+                userCode: 'NK-' + Math.random().toString(36).substr(2, 4).toUpperCase() + '-' + Math.random().toString(36).substr(2, 4).toUpperCase(),
+                createdAt: new Date().toISOString()
+            };
+
+            users.push(newUser);
+            localStorage.setItem('users', JSON.stringify(users));
+            
+            currentUser = newUser;
+            localStorage.setItem('currentUser', JSON.stringify(newUser));
+            
+            showToast('Compte créé avec succès !', 'success');
+            updateUserInterface();
+            showPage('dashboard');
+        }
+
+        function logout() {
+            if (confirm('Voulez-vous vous déconnecter ?')) {
+                localStorage.removeItem('currentUser');
+                currentUser = null;
+                showToast('Déconnexion réussie', 'success');
+                showPage('home');
+                updateUserInterface();
+            }
+        }
+
+        function updateUserInterface() {
+            const userSection = document.getElementById('userSection');
+            
+            if (currentUser) {
+                const avatarContent = currentUser.profilePhoto 
+                    ? `<img src="${currentUser.profilePhoto}" alt="Profile">`
+                    : currentUser.name.charAt(0).toUpperCase();
+                
+                userSection.innerHTML = `<div class="user-avatar">${avatarContent}</div>`;
+                updateDashboard();
+                
+                if (document.getElementById('userCodeDisplay')) {
+                    document.getElementById('userCodeDisplay').textContent = currentUser.userCode;
+                }
+            } else {
+                userSection.innerHTML = `
+                    <button class="btn btn-primary" onclick="showPage('login')" style="padding: 0.6rem 1rem; font-size: 0.85rem;">
+                        <i class="fas fa-sign-in-alt"></i> Connexion
+                    </button>
+                `;
+            }
+        }
+
+        function showPage(pageName) {
+            ['home', 'login', 'register', 'dashboard'].forEach(page => {
+                const el = document.getElementById(page + 'Page');
+                if (el) el.classList.add('hidden');
+            });
+
+            const targetPage = document.getElementById(pageName + 'Page');
+            if (targetPage) targetPage.classList.remove('hidden');
+            window.scrollTo(0, 0);
+        }
+
+        function showDashboardSection(sectionName) {
+            ['overview', 'account', 'partners', 'history', 'profile', 'agencies', 'contact'].forEach(section => {
+                const el = document.getElementById(section + 'Section');
+                if (el) el.classList.add('hidden');
+            });
+
+            const targetSection = document.getElementById(sectionName + 'Section');
+            if (targetSection) targetSection.classList.remove('hidden');
+
+            document.querySelectorAll('.nav-item').forEach(item => item.classList.remove('active'));
+            
+            const navMap = {
+                'overview': 0,
+                'account': 1,
+                'partners': 2,
+                'history': 3,
+                'profile': 4
+            };
+            
+            if (navMap[sectionName] !== undefined) {
+                document.querySelectorAll('.nav-item')[navMap[sectionName]].classList.add('active');
+            }
+
+            if (sectionName === 'profile') loadProfileData();
+            else if (sectionName === 'history') loadTransactionHistory();
+            else if (sectionName === 'account' && document.getElementById('userCodeDisplay')) {
+                document.getElementById('userCodeDisplay').textContent = currentUser.userCode;
+            }
+
+            window.scrollTo(0, 0);
+        }
+
+        function updateDashboard() {
+            if (!currentUser) return;
+
+            document.getElementById('userBalance').textContent = formatCurrency(currentUser.balance, 'FCFA');
+            document.getElementById('totalTransfers').textContent = currentUser.transactions.length;
+            
+            const totalPaid = currentUser.transactions.reduce((sum, t) => sum + (t.amount || 0), 0);
+            document.getElementById('totalPaid').textContent = formatCurrency(totalPaid, 'FCFA');
+
+            updateRecentTransactions();
+        }
+
+        function updateRecentTransactions() {
+            const container = document.getElementById('recentTransactionsList');
+            if (!currentUser || currentUser.transactions.length === 0) {
+                container.innerHTML = `
+                    <div class="empty-state">
+                        <i class="fas fa-inbox"></i>
+                        <p>Aucune transaction</p>
+                    </div>
+                `;
+                return;
+            }
+
+            const recent = currentUser.transactions.slice(-5).reverse();
+            container.innerHTML = recent.map(t => `
+                <div class="transaction-item">
+                    <div class="transaction-info">
+                        <div class="transaction-type">${t.type}</div>
+                        <div class="transaction-details">${t.details || t.operator}</div>
+                        <div class="transaction-date">${formatDate(t.date)}</div>
+                    </div>
+                    <div class="transaction-amount">${formatCurrency(t.amount, 'FCFA')}</div>
+                </div>
+            `).join('');
+        }
+
+        function generateWithdrawalCode() {
+            document.getElementById('withdrawalCodeModal').classList.add('active');
+        }
+
+        function confirmWithdrawalCode() {
+            const amount = parseFloat(document.getElementById('withdrawalAmount').value);
+            
+            if (!amount || amount < 1000) {
+                showToast('Montant minimum: 1000 FCFA', 'error');
+                return;
+            }
+            
+            if (currentUser.balance < amount) {
+                showToast('Solde insuffisant', 'error');
+                return;
+            }
+            
+            const code = 'WD-' + Math.random().toString(36).substr(2, 4).toUpperCase() + '-' + Math.random().toString(36).substr(2, 4).toUpperCase();
+            document.getElementById('withdrawalCodeDisplay').textContent = code;
+            
+            currentUser.balance -= amount;
+            
+            const transaction = {
+                id: Date.now(),
+                type: 'Retrait',
+                operator: 'Agence',
+                details: `Code: ${code}`,
+                amount: amount,
+                date: new Date().toISOString()
+            };
+            
+            currentUser.transactions.push(transaction);
+            updateUserInStorage();
+            
+            showToast('Code de retrait généré', 'success');
+            updateDashboard();
+            
+            setTimeout(() => {
+                closeWithdrawalCodeModal();
+            }, 4000);
+        }
+
+        function closeWithdrawalCodeModal() {
+            document.getElementById('withdrawalCodeModal').classList.remove('active');
+            document.getElementById('withdrawalAmount').value = '';
+        }
+
+        async function openCameraModal(target) {
+            currentCameraTarget = target;
+            const modal = document.getElementById('cameraModal');
+            const video = document.getElementById('cameraVideo');
+            const capturedImage = document.getElementById('capturedImage');
+            
+            modal.classList.add('active');
+            capturedImage.style.display = 'none';
+            video.style.display = 'block';
+            
+            document.getElementById('captureBtn').style.display = 'inline-flex';
+            document.getElementById('retakeBtn').style.display = 'none';
+            document.getElementById('savePhotoBtn').style.display = 'none';
+
+            try {
+                cameraStream = await navigator.mediaDevices.getUserMedia({ 
+                    video: { facingMode: target.includes('id') ? 'environment' : 'user' },
+                    audio: false 
+                });
+                video.srcObject = cameraStream;
+            } catch (error) {
+                showToast('Impossible d\'accéder à la caméra', 'error');
+                closeCameraModal();
+            }
+        }
+
+        function capturePhoto() {
+            const video = document.getElementById('cameraVideo');
+            const canvas = document.getElementById('cameraCanvas');
+            const capturedImage = document.getElementById('capturedImage');
+            
+            canvas.width = video.videoWidth;
+            canvas.height = video.videoHeight;
+            const ctx = canvas.getContext('2d');
+            ctx.drawImage(video, 0, 0);
+            
+            const imageData = canvas.toDataURL('image/jpeg', 0.8);
+            capturedImage.src = imageData;
+            capturedImage.style.display = 'block';
+            video.style.display = 'none';
+            
+            document.getElementById('captureBtn').style.display = 'none';
+            document.getElementById('retakeBtn').style.display = 'inline-flex';
+            document.getElementById('savePhotoBtn').style.display = 'inline-flex';
+        }
+
+        function retakePhoto() {
+            const video = document.getElementById('cameraVideo');
+            const capturedImage = document.getElementById('capturedImage');
+            
+            capturedImage.style.display = 'none';
+            video.style.display = 'block';
+            
+            document.getElementById('captureBtn').style.display = 'inline-flex';
+            document.getElementById('retakeBtn').style.display = 'none';
+            document.getElementById('savePhotoBtn').style.display = 'none';
+        }
+
+        function savePhoto() {
+            const capturedImage = document.getElementById('capturedImage');
+            const imageData = capturedImage.src;
+            
+            if (currentCameraTarget === 'profile') {
+                currentUser.profilePhoto = imageData;
+                const profileDisplay = document.getElementById('profilePhotoDisplay');
+                profileDisplay.innerHTML = `<img src="${imageData}" alt="Profile">`;
+            } else if (currentCameraTarget === 'id-recto') {
+                currentUser.idRecto = imageData;
+                document.getElementById('idRectoPreview').innerHTML = `<img src="${imageData}" alt="ID">`;
+            } else if (currentCameraTarget === 'id-verso') {
+                currentUser.idVerso = imageData;
+                document.getElementById('idVersoPreview').innerHTML = `<img src="${imageData}" alt="ID">`;
+            }
+            
+            updateUserInStorage();
+            updateUserInterface();
+            closeCameraModal();
+            showToast('Photo enregistrée', 'success');
+        }
+
+        function closeCameraModal() {
+            if (cameraStream) {
+                cameraStream.getTracks().forEach(track => track.stop());
+                cameraStream = null;
+            }
+            document.getElementById('cameraModal').classList.remove('active');
+        }
+
+        function openRechargeModal(method) {
+            currentRechargeMethod = method;
+            const methodNames = {
+                'visa': 'Visa',
+                'mastercard': 'Mastercard',
+                'paypal': 'PayPal',
+                'nkapsend': 'Nkap-Send'
+            };
+            
+            document.getElementById('rechargeModalTitle').innerHTML = 
+                `<i class="fas fa-credit-card"></i> ${methodNames[method]}`;
+            
+            let formContent = '';
+            
+            if (method === 'visa' || method === 'mastercard') {
+                formContent = `
+                    <div class="form-group">
+                        <label for="cardNumber">Numéro de carte</label>
+                        <input type="text" id="cardNumber" class="form-control" required placeholder="1234 5678 9012 3456" maxlength="19">
+                    </div>
+                    <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 1rem;">
+                        <div class="form-group">
+                            <label for="cardExpiry">Expiration</label>
+                            <input type="text" id="cardExpiry" class="form-control" required placeholder="MM/AA" maxlength="5">
+                        </div>
+                        <div class="form-group">
+                            <label for="cardCvv">CVV</label>
+                            <input type="text" id="cardCvv" class="form-control" required placeholder="123" maxlength="3">
+                        </div>
+                    </div>
+                    <div class="form-group">
+                        <label for="rechargeAmount">Montant (FCFA)</label>
+                        <input type="number" id="rechargeAmount" class="form-control" required min="1000" step="100" placeholder="10000">
+                    </div>
+                `;
+            } else if (method === 'paypal') {
+                formContent = `
+                    <div class="form-group">
+                        <label for="paypalEmail">Email PayPal</label>
+                        <input type="email" id="paypalEmail" class="form-control" required placeholder="votre@email.com">
+                    </div>
+                    <div class="form-group">
+                        <label for="rechargeAmount">Montant (FCFA)</label>
+                        <input type="number" id="rechargeAmount" class="form-control" required min="1000" step="100" placeholder="10000">
+                    </div>
+                `;
+            } else if (method === 'nkapsend') {
+                formContent = `
+                    <div class="form-group">
+                        <label for="nkapsendAccount">Compte source</label>
+                        <input type="text" id="nkapsendAccount" class="form-control" required placeholder="Email ou numéro">
+                    </div>
+                    <div class="form-group">
+                        <label for="rechargeAmount">Montant (FCFA)</label>
+                        <input type="number" id="rechargeAmount" class="form-control" required min="1000" step="100" placeholder="10000">
+                    </div>
+                `;
+            }
+            
+            document.getElementById('rechargeFormContent').innerHTML = formContent;
+            document.getElementById('rechargeModal').classList.add('active');
+        }
+
+        function closeRechargeModal() {
+            document.getElementById('rechargeModal').classList.remove('active');
+        }
+
+        function processRecharge(event) {
+            event.preventDefault();
+            
+            const amount = parseFloat(document.getElementById('rechargeAmount').value);
+            
+            currentUser.balance += amount;
+            
+            const transaction = {
+                id: Date.now(),
+                type: 'Rechargement',
+                operator: currentRechargeMethod.toUpperCase(),
+                details: `Rechargement`,
+                amount: amount,
+                date: new Date().toISOString()
+            };
+            
+            currentUser.transactions.push(transaction);
+            updateUserInStorage();
+            
+            closeRechargeModal();
+            
+            document.getElementById('confirmMessage').textContent = 
+                `Rechargement de ${formatCurrency(amount, 'FCFA')} effectué`;
+            document.getElementById('confirmModal').classList.add('active');
+            
+            updateDashboard();
+        }
+
+        function toggleBanksList() {
+            const banksList = document.getElementById('banksList');
+            const chevron = document.getElementById('banksChevron');
+            const toggleText = document.getElementById('banksToggleText');
+            
+            if (banksList.style.display === 'none' || banksList.style.display === '') {
+                banksList.style.display = 'block';
+                chevron.className = 'fas fa-chevron-up';
+                toggleText.textContent = 'Masquer';
+            } else {
+                banksList.style.display = 'none';
+                chevron.className = 'fas fa-chevron-down';
+                toggleText.textContent = 'Afficher';
+            }
+        }
+
+        function openOperatorModal(operatorId, operatorName) {
+            currentOperator = { id: operatorId, name: operatorName };
+            document.getElementById('operatorModalTitle').innerHTML = 
+                `<i class="fas fa-handshake"></i> ${operatorName}`;
+            
+            let formContent = '';
+            
+            if (operatorId === 'eneo') {
+                formContent = `
+                    <div class="form-group">
+                        <label for="eneoNumber">Numéro compteur</label>
+                        <input type="text" id="eneoNumber" class="form-control" required placeholder="123456789">
+                    </div>
+                    <div class="form-group">
+                        <label for="eneoAmount">Montant (FCFA)</label>
+                        <input type="number" id="eneoAmount" class="form-control" required min="500" step="100" placeholder="5000">
+                    </div>
+                `;
+            } 
+            else if (operatorId === 'canal') {
+                formContent = `
+                    <div class="form-group">
+                        <label for="canalNumber">Numéro abonnement</label>
+                        <input type="text" id="canalNumber" class="form-control" required placeholder="123456789">
+                    </div>
+                    <div class="form-group">
+                        <label for="canalFormula">Formule</label>
+                        <select id="canalFormula" class="form-control" required>
+                            <option value="">Sélectionnez</option>
+                            <option value="2500">Access - 2 500 FCFA</option>
+                            <option value="7500">Evasion - 7 500 FCFA</option>
+                            <option value="15000">Tout Canal+ - 15 000 FCFA</option>
+                        </select>
+                    </div>
+                `;
+            } 
+            else if (operatorId === 'cnps') {
+                formContent = `
+                    <div class="form-group">
+                        <label for="cnpsNumber">Numéro CNPS</label>
+                        <input type="text" id="cnpsNumber" class="form-control" required placeholder="Numéro CNPS">
+                    </div>
+                    <div class="form-group">
+                        <label for="cnpsAmount">Montant (FCFA)</label>
+                        <input type="number" id="cnpsAmount" class="form-control" required min="1000" step="100" placeholder="10000">
+                    </div>
+                `;
+            }
+            else if (operatorId === 'visa' || operatorId === 'mastercard') {
+                formContent = `
+                    <div class="form-group">
+                        <label for="cardNumber">Numéro de carte</label>
+                        <input type="text" id="cardNumber" class="form-control" required placeholder="1234 5678 9012 3456">
+                    </div>
+                    <div class="form-group">
+                        <label for="transferAmount">Montant (FCFA)</label>
+                        <input type="number" id="transferAmount" class="form-control" required min="100" step="100" placeholder="5000">
+                    </div>
+                    <div class="form-group">
+                        <label for="recipientName">Bénéficiaire</label>
+                        <input type="text" id="recipientName" class="form-control" required placeholder="Nom complet">
+                    </div>
+                `;
+            }
+            else if (['cca', 'uba', 'ecobank', 'bgfi', 'afriland', 'bicec'].includes(operatorId)) {
+                formContent = `
+                    <div class="form-group">
+                        <label for="accountNumber">Numéro de compte</label>
+                        <input type="text" id="accountNumber" class="form-control" required placeholder="Numéro de compte">
+                    </div>
+                    <div class="form-group">
+                        <label for="accountName">Titulaire</label>
+                        <input type="text" id="accountName" class="form-control" required placeholder="Nom complet">
+                    </div>
+                    <div class="form-group">
+                        <label for="transferAmount">Montant (FCFA)</label>
+                        <input type="number" id="transferAmount" class="form-control" required min="100" step="100" placeholder="5000">
+                    </div>
+                `;
+            }
+            else if (['paypal', 'ria', 'western', 'wave'].includes(operatorId)) {
+                formContent = `
+                    <div class="form-group">
+                        <label for="recipientCountry">Pays</label>
+                        <select id="recipientCountry" class="form-control" required>
+                            <option value="">Sélectionnez</option>
+                            <option value="CM">Cameroun</option>
+                            <option value="SN">Sénégal</option>
+                            <option value="CI">Côte d'Ivoire</option>
+                            <option value="ML">Mali</option>
+                            <option value="BJ">Bénin</option>
+                        </select>
+                    </div>
+                    <div class="form-group">
+                        <label for="recipientName">Bénéficiaire</label>
+                        <input type="text" id="recipientName" class="form-control" required placeholder="Nom complet">
+                    </div>
+                    <div class="form-group">
+                        <label for="phoneNumber">Téléphone</label>
+                        <input type="tel" id="phoneNumber" class="form-control" required placeholder="+237 6XX XXX XXX">
+                    </div>
+                    <div class="form-group">
+                        <label for="transferAmount">Montant (FCFA)</label>
+                        <input type="number" id="transferAmount" class="form-control" required min="100" step="100" placeholder="5000">
+                    </div>
+                `;
+            }
+            else {
+                formContent = `
+                    <div class="form-group">
+                        <label for="phoneNumber">Téléphone</label>
+                        <input type="tel" id="phoneNumber" class="form-control" required placeholder="+237 6XX XXX XXX">
+                    </div>
+                    <div class="form-group">
+                        <label for="amount">Montant (FCFA)</label>
+                        <input type="number" id="amount" class="form-control" required min="100" step="100" placeholder="5000">
+                    </div>
+                    <div class="form-group">
+                        <label for="recipientName">Bénéficiaire</label>
+                        <input type="text" id="recipientName" class="form-control" required placeholder="Nom complet">
+                    </div>
+                `;
+            }
+            
+            document.getElementById('operatorFormContent').innerHTML = formContent;
+            document.getElementById('operatorModal').classList.add('active');
+        }
+
+        function closeOperatorModal() {
+            document.getElementById('operatorModal').classList.remove('active');
+        }
+
+        function processTransaction(event) {
+            event.preventDefault();
+            
+            let amount = 0;
+            let details = '';
+            let type = '';
+            
+            if (currentOperator.id === 'eneo') {
+                const number = document.getElementById('eneoNumber').value;
+                amount = parseFloat(document.getElementById('eneoAmount').value);
+                type = 'Paiement Eneo';
+                details = `Compteur: ${number}`;
+            } 
+            else if (currentOperator.id === 'canal') {
+                const number = document.getElementById('canalNumber').value;
+                amount = parseFloat(document.getElementById('canalFormula').value);
+                type = 'Canal+';
+                details = `Abo: ${number}`;
+            } 
+            else if (currentOperator.id === 'cnps') {
+                const number = document.getElementById('cnpsNumber').value;
+                amount = parseFloat(document.getElementById('cnpsAmount').value);
+                type = 'CNPS';
+                details = `N°: ${number}`;
+            }
+            else if (currentOperator.id === 'visa' || currentOperator.id === 'mastercard') {
+                const name = document.getElementById('recipientName').value;
+                amount = parseFloat(document.getElementById('transferAmount').value);
+                type = 'Paiement carte';
+                details = name;
+            }
+            else if (['cca', 'uba', 'ecobank', 'bgfi', 'afriland', 'bicec'].includes(currentOperator.id)) {
+                const accountName = document.getElementById('accountName').value;
+                amount = parseFloat(document.getElementById('transferAmount').value);
+                type = 'Virement';
+                details = accountName;
+            }
+            else if (['paypal', 'ria', 'western', 'wave'].includes(currentOperator.id)) {
+                const name = document.getElementById('recipientName').value;
+                const phone = document.getElementById('phoneNumber').value;
+                amount = parseFloat(document.getElementById('transferAmount').value);
+                type = 'Transfert international';
+                details = `${name} (${phone})`;
+            }
+            else {
+                const phone = document.getElementById('phoneNumber').value;
+                const name = document.getElementById('recipientName').value;
+                amount = parseFloat(document.getElementById('amount').value);
+                type = 'Mobile Money';
+                details = `${name} (${phone})`;
+            }
+            
+            if (currentUser.balance < amount) {
+                showToast('Solde insuffisant', 'error');
+                return;
+            }
+            
+            currentUser.balance -= amount;
+            
+            const transaction = {
+                id: Date.now(),
+                type: type,
+                operator: currentOperator.name,
+                details: details,
+                amount: amount,
+                date: new Date().toISOString()
+            };
+            
+            currentUser.transactions.push(transaction);
+            updateUserInStorage();
+            
+            closeOperatorModal();
+            
+            document.getElementById('confirmMessage').textContent = 
+                `${type} de ${formatCurrency(amount, 'FCFA')} effectué via ${currentOperator.name}`;
+            document.getElementById('confirmModal').classList.add('active');
+            
+            updateDashboard();
+        }
+
+        function closeConfirmModal() {
+            document.getElementById('confirmModal').classList.remove('active');
+        }
+
+        function loadProfileData() {
+            if (!currentUser) return;
+            
+            document.getElementById('profileName').value = currentUser.name;
+            document.getElementById('profileEmail').value = currentUser.email;
+            document.getElementById('profilePhone').value = currentUser.phone || '';
+            document.getElementById('profileCountry').value = currentUser.country;
+            
+            const profileDisplay = document.getElementById('profilePhotoDisplay');
+            if (currentUser.profilePhoto) {
+                profileDisplay.innerHTML = `<img src="${currentUser.profilePhoto}" alt="Profile">`;
+            } else {
+                profileDisplay.innerHTML = `<span id="profileInitials">${currentUser.name.charAt(0).toUpperCase()}</span>`;
+            }
+            
+            if (currentUser.idRecto) {
+                document.getElementById('idRectoPreview').innerHTML = `<img src="${currentUser.idRecto}" alt="ID">`;
+            }
+            
+            if (currentUser.idVerso) {
+                document.getElementById('idVersoPreview').innerHTML = `<img src="${currentUser.idVerso}" alt="ID">`;
+            }
+        }
+
+        function updateProfile(event) {
+            event.preventDefault();
+            
+            currentUser.name = document.getElementById('profileName').value;
+            currentUser.email = document.getElementById('profileEmail').value;
+            currentUser.phone = document.getElementById('profilePhone').value;
+            currentUser.country = document.getElementById('profileCountry').value;
+            
+            updateUserInStorage();
+            showToast('Profil mis à jour', 'success');
+            updateUserInterface();
+        }
+
+        function loadTransactionHistory() {
+            const container = document.getElementById('transactionsHistoryList');
+            if (!currentUser || currentUser.transactions.length === 0) {
+                container.innerHTML = `
+                    <div class="empty-state">
+                        <i class="fas fa-inbox"></i>
+                        <p>Aucune transaction</p>
+                    </div>
+                `;
+                return;
+            }
+
+            const allTransactions = [...currentUser.transactions].reverse();
+            container.innerHTML = allTransactions.map(t => `
+                <div class="transaction-item">
+                    <div class="transaction-info">
+                        <div class="transaction-type">${t.type}</div>
+                        <div class="transaction-details">${t.operator} - ${t.details}</div>
+                        <div class="transaction-date">${formatDate(t.date)}</div>
+                    </div>
+                    <div class="transaction-amount">${formatCurrency(t.amount, 'FCFA')}</div>
+                </div>
+            `).join('');
+        }
+
+        function sendContactMessage(event) {
+            event.preventDefault();
+            
+            showToast('Message envoyé avec succès !', 'success');
+            
+            document.getElementById('contactSubject').value = '';
+            document.getElementById('contactMessage').value = '';
+        }
+
+        function updateUserInStorage() {
+            localStorage.setItem('currentUser', JSON.stringify(currentUser));
+            
+            const users = JSON.parse(localStorage.getItem('users') || '[]');
+            const userIndex = users.findIndex(u => u.id === currentUser.id);
+            if (userIndex !== -1) {
+                users[userIndex] = currentUser;
+                localStorage.setItem('users', JSON.stringify(users));
+            }
+        }
+
+        function formatCurrency(amount, currency) {
+            return new Intl.NumberFormat('fr-FR', {
+                style: 'decimal',
+                minimumFractionDigits: 0,
+                maximumFractionDigits: 0
+            }).format(amount) + ' ' + currency;
+        }
+
+        function formatDate(dateString) {
+            const date = new Date(dateString);
+            const now = new Date();
+            const diff = now - date;
+            const days = Math.floor(diff / (1000 * 60 * 60 * 24));
+            
+            if (days === 0) {
+                return date.toLocaleTimeString('fr-FR', {
+                    hour: '2-digit',
+                    minute: '2-digit'
+                });
+            } else if (days === 1) {
+                return 'Hier';
+            } else if (days < 7) {
+                return `Il y a ${days} jours`;
+            } else {
+                return date.toLocaleDateString('fr-FR', {
+                    day: '2-digit',
+                    month: '2-digit',
+                    year: 'numeric'
+                });
+            }
+        }
+
+        function showToast(message, type = 'success') {
+            const toast = document.getElementById('toast');
+            const toastMessage = document.getElementById('toastMessage');
+            
+            const icon = toast.querySelector('i');
+            if (type === 'success') {
+                icon.className = 'fas fa-check-circle';
+            } else {
+                icon.className = 'fas fa-exclamation-circle';
+            }
+            
+            toastMessage.textContent = message;
+            toast.className = `toast ${type} active`;
+            
+            setTimeout(() => {
+                toast.classList.remove('active');
+            }, 3000);
+        }
+
+        // Close modals on background click
+        document.querySelectorAll('.modal').forEach(modal => {
+            modal.addEventListener('click', function(e) {
+                if (e.target === modal) {
+                    modal.classList.remove('active');
+                    if (cameraStream) {
+                        cameraStream.getTracks().forEach(track => track.stop());
+                        cameraStream = null;
+                    }
+                }
+            });
+        });
+    </script>
+</body>
+</html>
